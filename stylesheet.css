@@ -112,6 +112,7 @@ a {
   body {
     color: #222;
     line-height: 1.5;
+    background-color: #FCFBF8;
   }
 
   td, p {
@@ -199,4 +200,83 @@ a {
   /* Avoid a single orphaned word on the last line */
   p, td {
     text-wrap: pretty;
+  }
+
+  /* ---- Mobile ---- */
+  @media (max-width: 600px) {
+    body {
+      margin: 0;
+      padding: 0 16px;
+    }
+
+    /* Header: name + portrait on one row, intro below */
+    tr.header-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 16px;
+      padding: 32px 6px 12px !important;
+    }
+
+    td.intro-cell,
+    td.portrait-cell {
+      display: contents;
+    }
+
+    p.name-line {
+      grid-column: 1;
+      grid-row: 1;
+      text-align: left !important;
+      margin: 0;
+    }
+
+    td.portrait-cell .portrait-slot {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    td.intro-cell p:not(.name-line) {
+      grid-column: 1 / -1;
+      margin: 0 0 12px;
+      text-align: left !important;
+    }
+
+    td.intro-cell p:nth-of-type(2) {
+      margin-top: 14px;
+    }
+
+    .portrait-slot,
+    #portrait {
+      width: 96px !important;
+      height: 96px !important;
+    }
+
+    name {
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 17px;
+      line-height: 1.3;
+      margin-top: 1em;
+    }
+
+    /* Paper meta lines: smaller than the title for clearer hierarchy */
+    h3 ~ a,
+    h3 ~ strong,
+    h3 ~ strong a,
+    h3 ~ em {
+      font-size: 15px;
+    }
+
+    h3 ~ a,
+    h3 ~ strong,
+    h3 ~ em {
+      line-height: 1.45;
+    }
   }
