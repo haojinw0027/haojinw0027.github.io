@@ -8,6 +8,9 @@
   <meta name="author" content="Haojin Wang">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <link rel="icon" type="image/png" href="images/iconf.png">
   <style>
@@ -32,13 +35,13 @@
       <td style="padding:0px">
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
+            <td style="padding:2.5% 6px;width:68%;vertical-align:middle">
               <p style="text-align:center">
                 <name>Haojin Wang</name>
               </p>
-              <p>I am a Master's student in Computer Science at the <a href="https://illinois.edu/">University of Illinois Urbana-Champaign (UIUC)</a>, working with Prof. <a href="https://haopeng-nlp.github.io/">Hao Peng</a>. I work on machine learning, particularly on data-centric methods and training approaches for <b>scalable continual learning</b>. I believe a key path toward this goal is teaching models to learn from their own experience.</p>
+              <p>I am a Master's student in Computer Science at the <a href="https://illinois.edu/">University of Illinois Urbana-Champaign (UIUC)</a>, working with Prof. <a href="https://haopeng-nlp.github.io/">Hao Peng</a>. I work on machine learning, particularly on data-centric methods and training approaches for <b>scalable continual learning</b>. I believe a key path toward this goal is teaching models to learn from their own experience (e.g., on-policy learning).</p>
               <p><b>I am applying to PhD programs for this round.</b></p>
-              <p style="text-align:center">
+              <p style="text-align:center;margin-bottom:0">
                 <a href="mailto:haojinw2@illinois.edu">Email</a> &nbsp/&nbsp
                 <a href="https://x.com/haojinw2323">Twitter</a> &nbsp/&nbsp
                 <a href="https://scholar.google.com/citations?hl=en&user=I0OBEWIAAAAJ">Google Scholar</a> &nbsp/&nbsp
@@ -46,17 +49,18 @@
               </p>
 
             </td>
-            <td style="padding:2.5%;width:60%;max-width:60%;text-align:center;vertical-align:middle">
+            <td style="padding:2.5% 6px;width:32%;max-width:32%;text-align:right;vertical-align:middle">
               <div class="portrait-slot"><img id="portrait" src="images/headshot_round.jpg" alt="Haojin Wang"></div>
             </td> 
           </tr>
         </tbody></table>
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:0px">
-            <td style="padding:0.5%;width:100%;vertical-align:middle">
-              <h2>News</h2>
+            <td style="padding:0.5% 6px;width:100%;vertical-align:middle">
+              <h2 class="toggle" id="news-toggle" role="button" tabindex="0" aria-expanded="true" aria-controls="news-body">News</h2>
             </td>
           </tr>
+        </tbody><tbody id="news-body">
           <tr>
             <td style="padding:6px;width:100%;margin-left:auto;vertical-align:middle">
               <h3>Online Intervention Enables Sustainable Distillation</h3>
@@ -82,13 +86,13 @@
         </tbody></table>
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:0px">
-            <td style="padding:0.5%;width:100%;vertical-align:middle">
+            <td style="padding:0.5% 6px;width:100%;vertical-align:middle">
               <h2>Selected Publication</h2>
             </td>
           </tr>
         <tr>
             <td style="padding:6px;width:100%;margin-left:auto;vertical-align:middle">
-              <h3>🧑‍🤝‍🧑 MentorCollab: Large-to-Small Inference-Time Mentorship for Concise Reasoning in Language Models</h3>
+              <h3>MentorCollab: Large-to-Small Inference-Time Mentorship for Concise Reasoning in Language Models</h3>
               <strong><a href="https://haojinw0027.github.io/">Haojin Wang*</a></strong>, <a href="https://yikee.github.io/">Yike Wang*</a>, <a href="https://bunsenfeng.github.io/">Shangbin Feng</a>, <a href="https://hannaneh.ai/">Hannaneh Hajishirzi</a>, <a href="https://homes.cs.washington.edu/~yuliats/">Yulia Tsvetkov</a>
               <br>
               <em>Proceedings of EACL, 2027</em>
@@ -99,7 +103,7 @@
           </tr>
         <!-- <tr>
             <td style="padding:6px;width:100%;margin-left:auto;vertical-align:middle">
-              <h3>💪 Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</h3>
+              <h3>Good SFT Optimizes for SFT, Better SFT Prepares for Reinforcement Learning</h3>
               <a href="https://dylanzsz.github.io/">Dylan Zhang</a>, <a href="https://zephyr271828.github.io/">Yufeng Xu</a>, <strong><a href="https://haojinw0027.github.io/">Haojin Wang</a></strong>, <a href="https://scholar.google.com/citations?user=FBn2KWkAAAAJ&hl=en">Qingzhi Chen</a>, <a href="https://haopeng-nlp.github.io/">Hao Peng</a>
               <br>
               <em>Proceedings of ICML, 2026</em>
@@ -109,7 +113,7 @@
           </tr> -->
         <tr>
           <td style="padding:6px;width:100%;margin-left:auto;vertical-align:middle">
-            <h3>📊 Distribution Prompting: Understanding the Expressivity of Language Models Through the Next-Token Distributions They Can Produce</h3>
+            <h3>Distribution Prompting: Understanding the Expressivity of Language Models Through the Next-Token Distributions They Can Produce</h3>
             <strong><a href="https://haojinw0027.github.io/">Haojin Wang</a></strong>, <a href="https://ecailab.org/">Zining Zhu</a>, <a href="https://cs.uwaterloo.ca/~fhs/">Freda Shi</a>
             <br>
             <em>Proceedings of EMNLP, 2025</em>
@@ -120,7 +124,7 @@
         </tr>
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:0px">
-            <td style="padding:0.5%;width:100%;vertical-align:middle">
+            <td style="padding:0.5% 6px;width:100%;vertical-align:middle">
               <h2>Misc</h2>
             </td>
           </tr>
@@ -129,6 +133,22 @@
             I am a huge fan of <a href="https://www.arsenal.com/" style="color:#EF0107">Arsenal</a>. COYG!
           </td>
         </tr>
+
+<script>
+  (function () {
+    var t = document.getElementById('news-toggle');
+    var body = document.getElementById('news-body');
+    function toggle() {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', open ? 'false' : 'true');
+      body.hidden = open;
+    }
+    t.addEventListener('click', toggle);
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  })();
+</script>
 </body>
 
 <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
