@@ -113,6 +113,7 @@ a {
     color: #222;
     line-height: 1.55;
     background-color: #FCFBF8;
+    padding-bottom: 40px;
   }
 
   td, p {
@@ -206,7 +207,7 @@ a {
   @media (max-width: 600px) {
     body {
       margin: 0;
-      padding: 0 16px;
+      padding: 0 16px 32px;
     }
 
     /* Body text a touch larger than desktop for phone reading */
