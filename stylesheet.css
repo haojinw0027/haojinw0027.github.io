@@ -15,40 +15,40 @@ a {
   tr,
   p,
   a {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 17px
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+    font-size: 15.5px
   }
   
   strong {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 17px;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+    font-size: 15.5px;
   }
   
   heading {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 22px;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+    font-size: 20px;
   }
   
   papertitle {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 17px;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+    font-size: 15.5px;
     font-weight: 700
   }
   
   name {
-    font-family: 'Newsreader', 'EB Garamond', Georgia, serif;
-    font-size: 42px;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
+    font-size: 38px;
     font-weight: 400;
     letter-spacing: -0.01em;
   }
 
   h2 {
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
     font-weight: 500;
   }
 
   h3 {
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: 'STIX Two Text', 'Times New Roman', Times, serif;
     font-weight: 600;
   }
   
@@ -111,16 +111,16 @@ a {
   /* ---- Typography refinements ---- */
   body {
     color: #222;
-    line-height: 1.5;
+    line-height: 1.55;
     background-color: #FCFBF8;
   }
 
   td, p {
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   h2 {
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 500;
     color: #111;
     margin-top: 1.1em;
@@ -130,7 +130,7 @@ a {
   }
 
   h3 {
-    font-size: 19px;
+    font-size: 16.5px;
     font-weight: 600;
     color: #111;
     line-height: 1.3;
@@ -209,6 +209,15 @@ a {
       padding: 0 16px;
     }
 
+    /* Body text a touch larger than desktop for phone reading */
+    body,
+    td,
+    p,
+    a,
+    strong {
+      font-size: 16px;
+    }
+
     /* Header: name + portrait on one row, intro below */
     tr.header-row {
       display: grid;
@@ -252,16 +261,16 @@ a {
     }
 
     name {
-      font-size: 34px;
+      font-size: 32px;
       line-height: 1.15;
     }
 
     h2 {
-      font-size: 24px;
+      font-size: 21px;
     }
 
     h3 {
-      font-size: 17px;
+      font-size: 16.5px;
       line-height: 1.3;
       margin-top: 1em;
     }
@@ -271,7 +280,7 @@ a {
     h3 ~ strong,
     h3 ~ strong a,
     h3 ~ em {
-      font-size: 15px;
+      font-size: 14.5px;
     }
 
     h3 ~ a,
