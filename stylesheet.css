@@ -162,6 +162,11 @@ a {
     color: #60A1CB;
   }
 
+  /* No highlight when text is selected (text can still be selected and copied) */
+  ::selection {
+    background: transparent;
+  }
+
   /* Collapsible section heading */
   h2.toggle {
     cursor: pointer;
