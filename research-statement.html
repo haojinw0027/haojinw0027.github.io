@@ -1,0 +1,107 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <link rel="icon" type="image/png" href="images/favicon-hw.png">
+  <link rel="apple-touch-icon" href="images/favicon-hw.png">
+  <title>Research Statement | Haojin Wang</title>
+
+  <meta name="author" content="Haojin Wang">
+  <meta name="description" content="Research statement of Haojin Wang: self-evolving systems, scalable continual learning, and understanding and evaluating intelligence systems.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261221b">
+  <script src="demos.js?v=20261221c" defer></script>
+</head>
+
+<body>
+  <article class="post">
+    <p class="post-nav"><a href="index.html">&larr; Haojin Wang</a></p>
+
+    <h1>Research Statement</h1>
+    <p class="post-meta">Haojin Wang, December 2026</p>
+
+    <p>The recent success of Large Language Models (LLMs) has spurred a surge of research interest in how these systems can continue to improve after pre-training and post-training. Much of this improvement still comes from external guidance: a stronger model, a human, or an environment can often correct a model's answer to a single problem. What interests me most is the step that follows, namely how such guidance can become the model's own lasting ability. I believe this requires a model to obtain learning signals that suit itself, and to turn them into progress that we can verify.</p>
+
+    <p>I aim to pursue this by building intelligence systems that are <b>self-evolving</b>, that support <b>scalable continual learning</b>, and that can be <b>understood and evaluated</b> as they grow. Below, I describe how my work has advanced each goal and my vision for the next four to five years.</p>
+
+    <h2 id="framework">Framework</h2>
+
+    <p>I envision a future intelligence system that learns from experience and:</p>
+    <ol>
+      <li>is <b>self-evolving</b>, deciding when to take outside help and turning its interactions into supervision for itself;</li>
+      <li>supports <b>scalable continual learning</b>, absorbing new knowledge from on-policy signals grounded in its own states while addressing the forgetting of what it has already acquired; and</li>
+      <li>can be <b>understood and evaluated</b> as it improves itself, so that we can verify whether its gains hold across domains rather than on a single score.</li>
+    </ol>
+
+    <p>These three goals form one learning loop: the system first <em>finds</em> learning signals through its own interaction, then <em>retains</em> what it learns from them over time, and finally lets us <em>verify</em> that the resulting gains are real.</p>
+
+    <div class="loop">
+      <a class="loop-step" href="#self-evolving"><b>Find</b><span>learning signals through its own interaction</span></a>
+      <span class="loop-arrow" aria-hidden="true">&rarr;</span>
+      <a class="loop-step" href="#continual-learning"><b>Retain</b><span>what it learns from them over time</span></a>
+      <span class="loop-arrow" aria-hidden="true">&rarr;</span>
+      <a class="loop-step" href="#evaluation"><b>Verify</b><span>that the resulting gains are real</span></a>
+    </div>
+    <div class="loop-return" aria-hidden="true"></div>
+
+    <h2 id="self-evolving">Self-Evolving through Interaction</h2>
+
+    <p>Inspired by how humans learn, early successes in reinforcement learning with verifiable rewards (RLVR) have demonstrated a primitive form of learning from interaction. Yet a self-evolving system should do more than receive rewards from its environment. A capable intelligence system should be able to reflect and decide what to do when it is stuck on problems beyond its current capabilities.</p>
+
+    <figure class="demo" id="demo-mentorcollab" hidden>
+      <div class="demo-head"><span class="demo-tag">MentorCollab</span><span class="demo-title">A small model and its mentor disagree</span></div>
+      <div class="demo-body"></div>
+      <p class="demo-note">The example is Figure 1 of the MentorCollab paper. In its experiments, about 5% of generation positions reach the verifier, and roughly 2% end up taking the mentor's segment.</p>
+    </figure>
+
+    <p><a href="https://arxiv.org/abs/2602.05307">MentorCollab</a> (EACL 2027) studies this question in large-to-small model collaboration at inference time. In MentorCollab, a small language model (SLM) reasons with a large reasoning model (LRM) as its mentor, and our goal is for the SLM to improve itself by learning from this interaction based on its own proposals. When the two models diverge during reasoning, each offers a short continuation, and the SLM itself proposes which one to follow. From these interactions, we train a lightweight verifier on the SLM's own hidden states, so that it learns when to take the mentor's help and when to continue on its own. With only sparse help from the mentor, the small model reasons more accurately while keeping its outputs concise. This work showed me that interaction guided by the learner's own proposals can become a learning signal for self-improvement.</p>
+
+    <p><a href="https://arxiv.org/abs/2601.21257">MoCo</a> is a Python library for running, benchmarking, and comparing model collaboration algorithms at scale. Work on model collaboration has come from separate research communities and has rarely been compared under the same conditions. MoCo implements 26 collaboration methods in one framework, organized by the level at which the models exchange information: routing, text, logits, and model parameters. It also integrates 25 evaluation datasets covering reasoning, question answering, code, safety, and more, and users can bring their own data. In experiments with MoCo, most collaboration strategies outperform models without collaboration in 61.0% of (model, dataset) settings on average, and the most effective methods improve performance by up to 25.8%. Collaborative systems also solve problems where single language models struggle. Having these methods in one place supports research on how language models can collaborate and learn from their interaction. But such signals only help if the learner retains what it learns, which leads to my second direction.</p>
+
+    <h2 id="continual-learning">Scalable Continual Learning through On-Policy Supervision</h2>
+
+    <p>Continual learning for intelligence systems has traditionally been framed as balancing stability and plasticity: retaining what a system has previously acquired, without catastrophic forgetting, while remaining able to adapt to new environments and tasks. I believe a key to this balance lies in where the supervision comes from: a learner forgets least when it is supervised on the states it actually visits.</p>
+
+    <figure class="demo" id="demo-olive" hidden>
+      <div class="demo-head"><span class="demo-tag">OLIVE</span><span class="demo-title">One round of learning from a teacher's continuation</span></div>
+      <div class="demo-body"></div>
+      <p class="demo-note">Excerpt from a case study in the OLIVE paper's appendix, with Qwen3-1.7B as the student and Qwen3-4B-Thinking-2507 as the teacher. [&hellip;] marks trimmed text.</p>
+    </figure>
+
+    <p><a href="https://arxiv.org/abs/2609.36246">OLIVE</a> brings this idea to knowledge distillation. In each iteration, the student model generates a prefix, the teacher continues from that prefix, and the student is trained on the teacher's continuation. Because the prefixes come from the evolving student itself, the supervision always stays on the student's own states. It also only requires text from the teacher, without access to the teacher's token probabilities, so it scales to black-box teachers. As a result, OLIVE keeps improving after offline distillation plateaus, while better preserving the student's general capabilities and plasticity. This work showed me that supervision grounded in the learner's own states lets it absorb new knowledge without losing what it has acquired.</p>
+
+    <p>Along the same line, <a href="https://arxiv.org/abs/2602.01058">PEAR</a> (ICML 2026) looks at the offline stage before any experience is gathered: it reweights the supervised fine-tuning loss with importance sampling, so that the model is better prepared for subsequent on-policy RL. As a learner keeps changing in this way, we also need to tell whether it is truly improving, which motivates my third direction.</p>
+
+    <h2 id="evaluation">Understanding and Evaluating Intelligence Systems</h2>
+
+    <p>As intelligence systems become capable of more and more tasks, it is crucial to understand and evaluate them as they grow, so that we can tell where their current capabilities lie and how to continue improving them.</p>
+
+    <figure class="demo" id="demo-pareto" hidden>
+      <div class="demo-head"><span class="demo-tag">ParetoRSI-Gym</span><span class="demo-title">An agent improves a model over five rounds</span></div>
+      <div class="demo-body"></div>
+      <p class="demo-note">A run from the ParetoRSI-Gym paper's appendix: Claude Code with Opus-5 improving Ministral-3-3B. Bars show the change from the starting model on held-out benchmarks, in points. The agent never sees these during the run; it steers on separate proxy benchmarks. * marks a change whose 95% bootstrap interval excludes zero. Click a checkpoint to jump to it.</p>
+    </figure>
+
+    <p><a href="https://arxiv.org/abs/2610.34386">ParetoRSI-Gym</a> studies this question for recursive self-improvement, where an AI agent designs, trains, and evaluates the next model. In the gym, an agent repeatedly searches for and curates data, trains a language model through a fixed fine-tuning pipeline, and reads back the model's results on five domains: math, code, finance, medicine, and science. Since real post-training spans many domains, a gain in one domain can come at the cost of another, so we judge progress across all of them, and use separate generalization benchmarks to tell real capability gains apart from overfitting to the scores the agent optimizes. Across several agent systems and base models, we find that agents can improve language models across domains, and that the harness around an agent matters about as much as the model that drives it. This work showed me that verifying self-improvement requires looking beyond a single score to how a model's capabilities change as a whole.</p>
+
+    <figure class="demo" id="demo-distprompt" hidden>
+      <div class="demo-head"><span class="demo-tag">Distribution Prompting</span><span class="demo-title">Which next-token distributions can a prompt elicit?</span></div>
+      <div class="demo-body"></div>
+      <p class="demo-note">Results from the Distribution Prompting paper for Llama3.2-1B with soft prompt tuning (prefix length 5). The loss is the KL divergence between the target and the distribution the model produces, so lower means easier to elicit. Constructed targets are built from random logits to hit a given entropy.</p>
+    </figure>
+
+    <p>My earlier work approached this from the understanding side. <a href="https://aclanthology.org/2025.emnlp-main.1057/">Distribution Prompting</a> (EMNLP 2025) asks which next-token distributions a language model can be prompted to produce. At each step, a language model outputs a probability distribution over its vocabulary given a prompt. For a chosen target distribution, we search for a prompt that brings the model's output as close to the target as possible, using soft or hard gradient-based prompt tuning, and measure how close it gets. Some distributions are much harder to elicit than others. Distributions with very low or very high entropy are easier to approximate than those with moderate entropy. Among distributions with the same entropy, those that contain outlier tokens are easier. Distributions generated by language models, even ones with a different tokenizer, are easier than randomly chosen targets. These results describe how expressive a language model is, and why it is hard to use one as a proposer of probability distributions.</p>
+
+    <h2 id="vision">Research Vision</h2>
+
+    <p>Over the next four to five years, I aim to contribute to closing this loop and to building intelligence systems that keep improving after deployment. First, as these systems enter scientific research and physical decision-making, I want them to learn from the richer and noisier interaction they encounter, and to choose for themselves which experiences are worth learning from. Second, I want them to absorb these experiences continually without forgetting, not only in the model's weights but also in the harness around it, such as skills, tools, and memory. Third, I want our understanding of a model's internal states to guide its own learning, and our evaluations to track whether it keeps improving over time without regressing elsewhere, especially in high-stakes domains such as healthcare and scientific research. <a href="https://aclanthology.org/2026.emnlp-main.2482/">MedFrameQA</a> (EMNLP 2026), which evaluates the multi-image clinical reasoning of multimodal models, is an early step in this direction.</p>
+
+    <p class="post-nav post-nav-end"><a href="index.html">&larr; Back to home</a></p>
+  </article>
+</body>
+
+</html>
