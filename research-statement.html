@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261221b">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261221c">
   <script src="demos.js?v=20261221c" defer></script>
 </head>
 
@@ -60,7 +60,7 @@
 
     <p><a href="https://arxiv.org/abs/2602.05307">MentorCollab</a> (EACL 2027) studies this question in large-to-small model collaboration at inference time. In MentorCollab, a small language model (SLM) reasons with a large reasoning model (LRM) as its mentor, and our goal is for the SLM to improve itself by learning from this interaction based on its own proposals. When the two models diverge during reasoning, each offers a short continuation, and the SLM itself proposes which one to follow. From these interactions, we train a lightweight verifier on the SLM's own hidden states, so that it learns when to take the mentor's help and when to continue on its own. With only sparse help from the mentor, the small model reasons more accurately while keeping its outputs concise. This work showed me that interaction guided by the learner's own proposals can become a learning signal for self-improvement.</p>
 
-    <p><a href="https://arxiv.org/abs/2601.21257">MoCo</a> is a Python library for running, benchmarking, and comparing model collaboration algorithms at scale. Work on model collaboration has come from separate research communities and has rarely been compared under the same conditions. MoCo implements 26 collaboration methods in one framework, organized by the level at which the models exchange information: routing, text, logits, and model parameters. It also integrates 25 evaluation datasets covering reasoning, question answering, code, safety, and more, and users can bring their own data. In experiments with MoCo, most collaboration strategies outperform models without collaboration in 61.0% of (model, dataset) settings on average, and the most effective methods improve performance by up to 25.8%. Collaborative systems also solve problems where single language models struggle. Having these methods in one place supports research on how language models can collaborate and learn from their interaction. But such signals only help if the learner retains what it learns, which leads to my second direction.</p>
+    <p><a href="https://arxiv.org/abs/2601.21257">MoCo</a> (EACL 2027 System Demonstrations) is a Python library for running, benchmarking, and comparing model collaboration algorithms at scale. Work on model collaboration has come from separate research communities and has rarely been compared under the same conditions. MoCo implements 26 collaboration methods in one framework, organized by the level at which the models exchange information: routing, text, logits, and model parameters. It also integrates 25 evaluation datasets covering reasoning, question answering, code, safety, and more, and users can bring their own data. In experiments with MoCo, most collaboration strategies outperform models without collaboration in 61.0% of (model, dataset) settings on average, and the most effective methods improve performance by up to 25.8%. Collaborative systems also solve problems where single language models struggle. Having these methods in one place supports research on how language models can collaborate and learn from their interaction. But such signals only help if the learner retains what it learns, which leads to my second direction.</p>
 
     <h2 id="continual-learning">Scalable Continual Learning through On-Policy Supervision</h2>
 
@@ -100,7 +100,7 @@
 
     <p>Over the next four to five years, I aim to contribute to closing this loop and to building intelligence systems that keep improving after deployment. First, as these systems enter scientific research and physical decision-making, I want them to learn from the richer and noisier interaction they encounter, and to choose for themselves which experiences are worth learning from. Second, I want them to absorb these experiences continually without forgetting, not only in the model's weights but also in the harness around it, such as skills, tools, and memory. Third, I want our understanding of a model's internal states to guide its own learning, and our evaluations to track whether it keeps improving over time without regressing elsewhere, especially in high-stakes domains such as healthcare and scientific research. <a href="https://aclanthology.org/2026.emnlp-main.2482/">MedFrameQA</a> (EMNLP 2026), which evaluates the multi-image clinical reasoning of multimodal models, is an early step in this direction.</p>
 
-    <p class="post-nav post-nav-end"><a href="index.html">&larr; Back to home</a></p>
+    <p class="post-nav post-nav-end"><a href="index.html">&larr; Back to home</a> <a href="mailto:haojinw2@illinois.edu">haojinw2@illinois.edu</a></p>
   </article>
 </body>
 

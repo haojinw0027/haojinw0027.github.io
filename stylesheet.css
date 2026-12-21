@@ -219,7 +219,12 @@ a {
     margin: 0 0 24px;
   }
 
+  /* Back link on the left, email on the right; they stack when the row is too narrow */
   .post-nav-end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
     margin: 2em 0 0;
     padding-top: 1em;
     border-top: 1px solid #e6e6e6;
